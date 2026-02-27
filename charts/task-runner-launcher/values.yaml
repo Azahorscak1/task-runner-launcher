@@ -16,6 +16,7 @@ image:
 # Runner types to manage (passed as container args). Example: ["javascript"] or ["javascript", "python"].
 runnerTypes:
   - javascript
+  - python
 
 # Launcher config as inline JSON (mounted at /etc/n8n-task-runners.json).
 # See docs/setup.md and n8n docker image n8n-task-runners.json for structure.
@@ -29,9 +30,15 @@ runnerTypes:
 #     health-check-server-port: 5681
 config: null
 
+# Task broker URI (N8N_RUNNERS_TASK_BROKER_URI). App default: http://127.0.0.1:5679.
+taskBrokerUri: "http://n8n:5679"
+
+# Launcher health check port (N8N_RUNNERS_LAUNCHER_HEALTH_CHECK_PORT). App default: 5680.
+launcherHealthCheckPort: "5680"
+
 # Environment variables for the launcher container.
 # Required: N8N_RUNNERS_AUTH_TOKEN (or use auth.existingSecret).
-# Optional: N8N_RUNNERS_TASK_BROKER_URI, N8N_RUNNERS_LAUNCHER_HEALTH_CHECK_PORT, etc.
+# taskBrokerUri and launcherHealthCheckPort are set from the values above; override here if needed.
 env: {}
   # N8N_RUNNERS_TASK_BROKER_URI: "http://n8n:5679"
   # N8N_RUNNERS_LAUNCHER_HEALTH_CHECK_PORT: "5680"

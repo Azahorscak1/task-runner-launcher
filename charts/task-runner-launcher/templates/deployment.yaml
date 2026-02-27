@@ -22,6 +22,10 @@ spec:
           args:
             {{- toYaml .Values.runnerTypes | nindent 12 }}
           env:
+            - name: N8N_RUNNERS_TASK_BROKER_URI
+              value: {{ .Values.taskBrokerUri | quote }}
+            - name: N8N_RUNNERS_LAUNCHER_HEALTH_CHECK_PORT
+              value: {{ .Values.launcherHealthCheckPort | quote }}
             {{- range $key, $value := .Values.env }}
             - name: {{ $key }}
               value: {{ $value | quote }}
