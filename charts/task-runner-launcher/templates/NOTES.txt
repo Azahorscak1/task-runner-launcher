@@ -1,0 +1,23 @@
+task-runner-launcher has been deployed.
+
+Release: {{ .Release.Name }}
+Runner types: {{ join ", " .Values.runnerTypes }}
+Task broker: {{ .Values.taskBrokerUri }}
+Health check: port {{ .Values.healthCheckPort }} at /healthz
+
+{{- if and (not .Values.auth.existingSecret) (not .Values.auth.token) }}
+
+WARNING: No auth token configured. Set auth.token or auth.existingSecret
+in your values to authenticate with the n8n task broker.
+{{- end }}
+
+Verify the deployment:
+
+  kubectl get pods -l "app.kubernetes.io/name={{ include "task-runner-launcher.name" . }},app.kubernetes.io/instance={{ .Release.Name }}"
+
+Check launcher health:
+
+  kubectl port-forward svc/{{ include "task-runner-launcher.fullname" . }} {{ .Values.healthCheckPort }}:{{ .Values.healthCheckPort }}
+  curl http://localhost:{{ .Values.healthCheckPort }}/healthz
+
+For more information, see: https://github.com/n8n-io/task-runner-launcher/blob/main/docs/setup.md

@@ -78,3 +78,7 @@ Exceptionally, these four env vars cannot be disallowed or overridden:
 - `N8N_RUNNERS_GRANT_TOKEN`
 - `N8N_RUNNERS_HEALTH_CHECK_SERVER_ENABLED=true`
 - `N8N_RUNNERS_HEALTH_CHECK_SERVER_PORT`
+
+## Helm chart
+
+A Helm chart is available for deploying the launcher as a standalone Kubernetes Deployment. See [helm-chart.md](helm-chart.md) for installation instructions, configuration reference, and testing procedures.
