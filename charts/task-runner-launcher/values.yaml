@@ -10,8 +10,19 @@ replicaCount: 1
 image:
   # Image that includes the task-runner-launcher binary (e.g. n8n runners image or launcher image).
   repository: n8nio/runners
-  tag: latest
+  # Defaults to the chart appVersion when empty.
+  tag: ""
   pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+
+serviceAccount:
+  # Whether to create a ServiceAccount for this chart.
+  create: false
+  # Annotations to add to the ServiceAccount.
+  annotations: {}
+  # Name of the ServiceAccount to use. If not set and create is true, a name is generated.
+  name: ""
 
 # Runner types to manage (passed as container args). Example: ["javascript"] or ["javascript", "python"].
 runnerTypes:
@@ -33,15 +44,13 @@ config: null
 # Task broker URI (N8N_RUNNERS_TASK_BROKER_URI). App default: http://127.0.0.1:5679.
 taskBrokerUri: "http://n8n:5679"
 
-# Launcher health check port (N8N_RUNNERS_LAUNCHER_HEALTH_CHECK_PORT). App default: 5680.
-launcherHealthCheckPort: "5680"
+# Health check port for the launcher (used for both env var and container/service port).
+healthCheckPort: 5680
 
-# Environment variables for the launcher container.
+# Extra environment variables for the launcher container.
 # Required: N8N_RUNNERS_AUTH_TOKEN (or use auth.existingSecret).
-# taskBrokerUri and launcherHealthCheckPort are set from the values above; override here if needed.
 env: {}
   # N8N_RUNNERS_TASK_BROKER_URI: "http://n8n:5679"
-  # N8N_RUNNERS_LAUNCHER_HEALTH_CHECK_PORT: "5680"
 
 # Auth token: use existing Secret or provide a value (chart will create a Secret).
 # Prefer existingSecret in production (e.g. from a secret manager).
@@ -52,13 +61,35 @@ auth:
   # Or set a value to create a Secret (only used when existingSecret is empty).
   token: ""
 
-# Health check port (launcher exposes /healthz on this port).
-healthCheckPort: 5680
-
 resources: {}
   # limits:
+  #   cpu: 200m
+  #   memory: 256Mi
+  # requests:
   #   cpu: 100m
   #   memory: 128Mi
-  # requests:
-  #   cpu: 50m
-  #   memory: 64Mi
+
+# Pod-level security context.
+podSecurityContext: {}
+  # fsGroup: 1000
+  # runAsUser: 1000
+  # runAsGroup: 1000
+  # runAsNonRoot: true
+
+# Container-level security context.
+securityContext: {}
+  # allowPrivilegeEscalation: false
+  # readOnlyRootFilesystem: true
+  # capabilities:
+  #   drop:
+  #     - ALL
+
+# Annotations added to each pod.
+podAnnotations: {}
+
+# Node scheduling constraints.
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

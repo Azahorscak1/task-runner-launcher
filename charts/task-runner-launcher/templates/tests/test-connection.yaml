@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "task-runner-launcher.fullname" . }}-test-connection"
+  labels:
+    {{- include "task-runner-launcher.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['--spider', '--timeout=5', 'http://{{ include "task-runner-launcher.fullname" . }}:{{ .Values.healthCheckPort }}/healthz']
+  restartPolicy: Never

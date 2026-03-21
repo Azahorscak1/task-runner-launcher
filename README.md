@@ -24,6 +24,7 @@ CLI utility to launch an [n8n task runner](https://docs.n8n.io/hosting/configura
 ## Sections
 
 - [Setup](docs/setup.md) - how to set up the launcher in a production environment
+- [Helm Chart](docs/helm-chart.md) - how to deploy using the Helm chart on Kubernetes
 - [Development](docs/development.md) - how to set up a development environment to work on the launcher
 - [Release](docs/release.md) - how to release a new version of the launcher
 - [Lifecycle](docs/lifecycle.md) - how the launcher works
