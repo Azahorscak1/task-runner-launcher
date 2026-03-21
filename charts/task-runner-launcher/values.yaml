@@ -1,0 +1,64 @@
+# Default values for task-runner-launcher.
+# Install: helm install my-launcher ./charts/task-runner-launcher -f my-values.yaml
+# No image is built in this repo; use an image that includes the launcher (e.g. from n8n repo).
+
+nameOverride: ""
+fullnameOverride: ""
+
+replicaCount: 1
+
+image:
+  # Image that includes the task-runner-launcher binary (e.g. n8n runners image or launcher image).
+  repository: n8nio/runners
+  tag: latest
+  pullPolicy: IfNotPresent
+
+# Runner types to manage (passed as container args). Example: ["javascript"] or ["javascript", "python"].
+runnerTypes:
+  - javascript
+  - python
+
+# Launcher config as inline JSON (mounted at /etc/n8n-task-runners.json).
+# See docs/setup.md and n8n docker image n8n-task-runners.json for structure.
+# Set to null or omit to skip creating a ConfigMap (then set N8N_RUNNERS_CONFIG_PATH to an existing path).
+# Example (list of runners):
+# config:
+#   - runner-type: javascript
+#     workdir: /home/node
+#     command: node
+#     args: ["runner.js"]
+#     health-check-server-port: 5681
+config: null
+
+# Task broker URI (N8N_RUNNERS_TASK_BROKER_URI). App default: http://127.0.0.1:5679.
+taskBrokerUri: "http://n8n:5679"
+
+# Launcher health check port (N8N_RUNNERS_LAUNCHER_HEALTH_CHECK_PORT). App default: 5680.
+launcherHealthCheckPort: "5680"
+
+# Environment variables for the launcher container.
+# Required: N8N_RUNNERS_AUTH_TOKEN (or use auth.existingSecret).
+# taskBrokerUri and launcherHealthCheckPort are set from the values above; override here if needed.
+env: {}
+  # N8N_RUNNERS_TASK_BROKER_URI: "http://n8n:5679"
+  # N8N_RUNNERS_LAUNCHER_HEALTH_CHECK_PORT: "5680"
+
+# Auth token: use existing Secret or provide a value (chart will create a Secret).
+# Prefer existingSecret in production (e.g. from a secret manager).
+auth:
+  # Use an existing secret for N8N_RUNNERS_AUTH_TOKEN (no Secret created by chart).
+  existingSecret: ""
+  existingSecretKey: auth-token
+  # Or set a value to create a Secret (only used when existingSecret is empty).
+  token: ""
+
+# Health check port (launcher exposes /healthz on this port).
+healthCheckPort: 5680
+
+resources: {}
+  # limits:
+  #   cpu: 100m
+  #   memory: 128Mi
+  # requests:
+  #   cpu: 50m
+  #   memory: 64Mi

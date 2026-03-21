@@ -1,0 +1,10 @@
+{{- if .Values.config }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "task-runner-launcher.fullname" . }}-config
+  labels:
+    {{- include "task-runner-launcher.labels" . | nindent 4 }}
+data:
+  n8n-task-runners.json: {{ toJson .Values.config | quote }}
+{{- end }}

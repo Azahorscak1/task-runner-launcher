@@ -1,0 +1,11 @@
+apiVersion: v2
+name: task-runner-launcher
+description: Helm chart for the n8n task-runner-launcher sidecar (standalone Deployment option).
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - n8n
+  - task-runner
+  - launcher
+  - sidecar
